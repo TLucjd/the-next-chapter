@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" role="img" aria-label="Sơ đồ minh họa vị trí Trung tâm Hội nghị tỉnh Gia Lai trên đường Nguyễn Tất Thành, Quy Nhơn">
+  <rect width="900" height="520" fill="#ded1b9"/>
+  <g fill="#c8b89d" opacity=".72">
+    <path d="M0 0h170v108H0zM208 0h210v110H208zM458 0h442v112H458zM0 148h165v139H0zM208 150h202v140H208zM456 151h444v132H456zM0 334h164v186H0zM209 334h208v186H209zM459 330h441v190H459z"/>
+  </g>
+  <g fill="none" stroke="#f7eddb" stroke-linecap="round">
+    <path d="M-20 130 920 135M-20 309 920 306" stroke-width="35"/>
+    <path d="M187-20 185 540M437-20 438 540" stroke-width="36"/>
+    <path d="M0 466 900 12" stroke-width="79"/>
+  </g>
+  <path d="M0 466 900 12" stroke="#b28f6d" stroke-width="2" stroke-dasharray="9 11"/>
+  <g fill="#81634e" font-family="Arial,sans-serif" font-size="16" font-weight="700" letter-spacing="3">
+    <text x="42" y="110">QUY NHƠN</text>
+    <text x="515" y="495" transform="rotate(-27 515 495)">ĐƯỜNG NGUYỄN TẤT THÀNH</text>
+  </g>
+  <circle cx="500" cy="210" r="77" fill="#9a2c38" opacity=".14"/>
+  <circle cx="500" cy="210" r="55" fill="#9a2c38" opacity=".18"/>
+  <path d="M500 134c-32 0-58 25-58 57 0 42 58 107 58 107s58-65 58-107c0-32-26-57-58-57Z" fill="#922d35" stroke="#f7dfbe" stroke-width="7"/>
+  <circle cx="500" cy="191" r="19" fill="#f7dfbe"/>
+  <rect x="565" y="159" width="295" height="105" rx="2" fill="#191614"/>
+  <text x="585" y="196" fill="#e5b875" font-family="Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="2">ĐIỂM HẸN</text>
+  <text x="585" y="226" fill="#faf7f0" font-family="Arial,sans-serif" font-size="18" font-weight="700">TRUNG TÂM HỘI NGHỊ</text>
+  <text x="585" y="248" fill="#faf7f0" font-family="Arial,sans-serif" font-size="15">TỈNH GIA LAI</text>
+</svg>

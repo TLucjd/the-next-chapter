@@ -1,0 +1,72 @@
+.day .day-timezone {
+  display: inline-block;
+  font: 600 11px/1.4 'Be Vietnam Pro', sans-serif;
+  letter-spacing: .04em;
+  vertical-align: middle;
+}
+
+.venue-map {
+  display: grid;
+  grid-template-columns: minmax(280px, .72fr) minmax(0, 1.28fr);
+  min-height: 430px;
+  margin: 30px 0 70px;
+  border: 1px solid #f6d6b070;
+  background: #191614;
+  color: #faf7f0;
+}
+.venue-map-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(28px, 4vw, 60px);
+  background: radial-gradient(circle at 100% 0, #543222, #191614 70%);
+}
+.venue-map-copy > span,
+.venue-map-frame > span {
+  font: 700 10px/1.5 'Be Vietnam Pro', sans-serif;
+  letter-spacing: .18em;
+  color: #e5b875;
+}
+.venue-map-copy h3 {
+  margin: 30px 0 22px;
+  font: 600 clamp(48px, 4.3vw, 76px)/.93 var(--serif);
+  letter-spacing: -.06em;
+}
+.venue-map-copy h3 em { color: #dfaa6a; }
+.venue-map-copy p {
+  margin: 0 0 30px;
+  font: 500 15px/1.8 'Be Vietnam Pro', sans-serif;
+  color: #eadfce;
+}
+.venue-map-copy a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 32px;
+  margin-top: auto;
+  padding: 17px 20px;
+  border: 1px solid #dfaa6a;
+  background: #dfaa6a;
+  color: #1d1611;
+  font: 700 11px/1.4 'Be Vietnam Pro', sans-serif;
+  letter-spacing: .1em;
+  text-decoration: none;
+  transition: background .2s, color .2s;
+}
+.venue-map-copy a:hover,
+.venue-map-copy a:focus-visible { background: transparent; color: #dfaa6a; }
+.venue-map-copy a span { font-size: 19px; }
+.venue-map-frame { position: relative; min-height: 430px; overflow: hidden; background: #c9baa4 url('/venue-map-illustration.svg') center / cover no-repeat; }
+.venue-map-frame-custom { display: flex; align-items: center; justify-content: center; padding: 40px; background: repeating-linear-gradient(35deg, #c8b89d 0 90px, #f7eddb 90px 115px, #ded1b9 115px 220px); }
+.venue-map-frame-custom strong { max-width: 450px; padding: 24px; background: #191614; color: #faf7f0; font: 600 clamp(25px, 3vw, 40px)/1.25 var(--vi-serif); }
+.venue-map-frame-custom strong small { display: block; margin-top: 12px; color: #e5b875; font: 500 13px/1.6 'Be Vietnam Pro', sans-serif; }
+.venue-map-frame > span { position: absolute; right: 15px; bottom: 15px; padding: 8px 12px; background: #191614ed; pointer-events: none; }
+
+@media (max-width: 760px) {
+  .venue-map { grid-template-columns: 1fr; margin: 15px 0 55px; }
+  .venue-map-copy { min-height: 330px; padding: 30px; }
+  .venue-map-copy h3 { font-size: clamp(52px, 13vw, 72px); }
+  .venue-map-frame { min-height: 330px; height: 330px; background-image: url('/venue-map-mobile.svg'); background-size: 100% 100%; }
+  .venue-map-frame-custom { background-image: repeating-linear-gradient(35deg, #c8b89d 0 90px, #f7eddb 90px 115px, #ded1b9 115px 220px); }
+  .venue-map-frame > span { top: 10px; right: 10px; bottom: auto; max-width: 48%; font-size: 8px; }
+}

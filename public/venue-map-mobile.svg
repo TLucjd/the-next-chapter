@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 330">
+  <rect width="390" height="330" fill="#ded1b9"/>
+  <g fill="#c8b89d">
+    <path d="M0 0h160v110H0zM202 0h188v105H202zM0 148h130v182H0zM176 140h214v190H176z"/>
+  </g>
+  <g fill="none" stroke="#f7eddb" stroke-linecap="round">
+    <path d="M-20 128 410 124M182-20 180 350" stroke-width="34"/>
+    <path d="M-30 290 420 35" stroke-width="70"/>
+  </g>
+  <path d="M-30 290 420 35" fill="none" stroke="#b28f6d" stroke-width="2" stroke-dasharray="8 10"/>
+  <text x="19" y="45" fill="#81634e" font-family="Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="2">QUY NHƠN</text>
+  <circle cx="185" cy="145" r="62" fill="#9a2c38" opacity=".14"/>
+  <path d="M185 92c-29 0-52 23-52 52 0 37 52 96 52 96s52-59 52-96c0-29-23-52-52-52Z" fill="#922d35" stroke="#f7dfbe" stroke-width="6"/>
+  <circle cx="185" cy="144" r="17" fill="#f7dfbe"/>
+  <rect x="19" y="237" width="350" height="59" fill="#191614"/>
+  <text x="31" y="258" fill="#e5b875" font-family="Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="1.7">01 NGUYỄN TẤT THÀNH</text>
+  <text x="31" y="281" fill="#faf7f0" font-family="Arial,sans-serif" font-size="15" font-weight="700">TRUNG TÂM HỘI NGHỊ TỈNH GIA LAI</text>
+</svg>
