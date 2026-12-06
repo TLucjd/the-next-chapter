@@ -234,6 +234,7 @@ export default function Experience({
   const [pass, setPass] = useState(false);
   const [confetti, setConfetti] = useState(false);
   const coverRef = useRef(null);
+  const journeyRef = useRef(null);
   const timerRef = useRef(null);
   const music = useAmbientMusic(event.audioUrl);
 
@@ -251,6 +252,55 @@ export default function Experience({
     return () => clearTimeout(timerRef.current);
   }, [invitationToken, introKey, initialEvent, initialGuest, initialError]);
   useReveal(opened);
+  useEffect(() => {
+    if (!opened || !journeyRef.current) return;
+    const section = journeyRef.current;
+    const chapters = [...section.querySelectorAll('.journey-chapter')];
+    const campus = section.querySelector('.journey-campus');
+    const track = section.querySelector('.journey-track');
+    const path = section.querySelector('.journey-path-draw');
+    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    let frame = 0;
+    function update() {
+      frame = 0;
+      if (reduceMotion.matches) {
+        section.style.setProperty('--journey-progress', '1');
+        section.style.setProperty('--campus-reveal', '1');
+        section.style.setProperty('--track-progress', '1');
+        if (path) path.style.strokeDashoffset = '0';
+        campus?.classList.add('is-reached');
+        chapters.forEach(chapter => chapter.classList.add('is-reached'));
+        return;
+      }
+      const rect = section.getBoundingClientRect();
+      const progress = Math.max(0, Math.min(1, (innerHeight * .8 - rect.top) / (rect.height + innerHeight * .35)));
+      section.style.setProperty('--journey-progress', progress.toFixed(3));
+      if (campus) {
+        const campusRect = campus.getBoundingClientRect();
+        const reveal = Math.max(0, Math.min(1, (innerHeight * .82 - campusRect.top) / (innerHeight * .45 + campusRect.height * .55)));
+        section.style.setProperty('--campus-reveal', reveal.toFixed(3));
+        campus.classList.toggle('is-reached', reveal > .54);
+      }
+      if (path && track) {
+        const trackRect = track.getBoundingClientRect();
+        const pathProgress = Math.max(0, Math.min(1, (innerHeight * .8 - trackRect.top) / (trackRect.height + innerHeight * .2)));
+        section.style.setProperty('--track-progress', pathProgress.toFixed(3));
+        path.style.strokeDashoffset = String(1 - pathProgress);
+      }
+      chapters.forEach(chapter => chapter.classList.toggle('is-reached', chapter.getBoundingClientRect().top < innerHeight * .82));
+    }
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
+    update();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    reduceMotion.addEventListener('change', schedule);
+    return () => {
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      reduceMotion.removeEventListener('change', schedule);
+      cancelAnimationFrame(frame);
+    };
+  }, [opened]);
 
   function finishOpen(animated = false) {
     sessionStorage.setItem(introKey, '1'); setJustOpened(animated); setOpened(true); setOpening(false);
@@ -317,7 +367,7 @@ export default function Experience({
     <div className="intro-veil" aria-hidden="true" />
   </main></>;
 
-  return <>{audioEl}<main className={`experience ${justOpened ? 'experience-enter' : ''}`}><nav className="site-nav"><a href="#cover" className="brand">THE NEXT CHAPTER<span>.</span></a><div><a href="#day">Thông tin buổi lễ</a><a href="#rsvp">RSVP ↗</a></div></nav>{event.audioUrl && <button className="sound-toggle" type="button" onClick={music.toggle} aria-label={music.on ? 'Tắt âm thanh' : 'Bật âm thanh'} aria-pressed={music.on}>{music.on ? '♪ Sound on' : '♪ Sound off'}</button>}
+  return <>{audioEl}<main className={`experience ${justOpened ? 'experience-enter' : ''}`}><nav className="site-nav"><a href="#cover" className="brand">THE NEXT CHAPTER<span>.</span></a><div><a href="#day">Thông tin buổi lễ</a><a href="#rsvp">RSVP ↗</a></div></nav>{event.audioUrl && <button className="sound-toggle" type="button" onClick={music.toggle} aria-label={music.on ? 'Tắt âm thanh' : 'Bật âm thanh'} aria-pressed={music.on}><span aria-hidden="true">♪</span><span className="sound-toggle-label">{music.on ? 'Sound on' : 'Sound off'}</span></button>}
     {loadError && <div className="invite-error" role="alert">{loadError}. Bạn vẫn có thể xem thiệp chung, nhưng không thể gửi phản hồi.</div>}
     <section id="cover" className="cover cover-v3" tabIndex={-1} ref={coverRef} aria-label="Bìa tạp chí tốt nghiệp">
       <div className="cover-v3-surface" aria-hidden="true" />
@@ -329,7 +379,24 @@ export default function Experience({
       <div className="cover-v3-footer"><p>HUỲNH TẤN LỰC <span>·</span> SOFTWARE ENGINEERING</p><strong><span>20</span> DECEMBER 2026</strong><a href="#letter">MỞ LỜI MỜI <span>↗</span></a></div>
     </section>
     <section id="letter" className="letter scene reveal"><div className="section-index">03 <span>—</span> A PERSONAL LETTER</div><div className="letter-inner"><p className="letter-kicker">DEAR {guest.toLocaleUpperCase('vi-VN')},</p><h2>Gửi <em>{salutation || guest},</em></h2><div className="letter-copy"><p>Tháng Mười Hai này, mình sẽ khép lại quãng thời gian học tập tại FPT University. Mình muốn chia sẻ khoảnh khắc ấy với những người đã góp mặt trong hành trình của mình.</p><p>{message || categoryCopy[category]}</p><p>Hẹn gặp bạn!</p></div><div className="signature-wrap"><span>WITH GRATITUDE,</span><strong>Tấn Lực</strong></div></div><div className="letter-margin">THE END OF A CHAPTER<br/>THE BEGINNING OF A NEW JOURNEY</div></section>
-    <section id="journey" className="journey scene reveal"><div className="section-index">04 <span>—</span> THE JOURNEY</div><p className="journey-overline">A STORY STILL BEING WRITTEN</p><h2>From<br/><em>Student</em><span className="journey-arrow">↘</span><br/>to Engineer<span className="accent">.</span></h2><div className="journey-rule"/>{campusImage && <figure className="journey-campus"><div className="journey-campus-frame"><Image src={campusImage} alt="Khuôn viên Trường Đại học FPT Quy Nhơn" fill unoptimized sizes="(max-width: 760px) 100vw, 970px" /><span className="journey-campus-tag">FPT UNIVERSITY · QUY NHƠN</span></div><figcaption><span>CAMPUS ARCHIVE / 2022–2026</span><p>Nơi những ngày tháng sinh viên, những dự án và hành trình trưởng thành tại FPT University Quy Nhơn.</p></figcaption></figure>}<div className="milestones"><div><span>01 / FPT UNIVERSITY</span><h3>Những năm đại học</h3><p>Hành trình học tập tại FPT University.</p></div><div><span>02 / 20.12.2026</span><h3>Ngày tốt nghiệp</h3><p>Hẹn gặp bạn trong chương tiếp theo.</p></div></div></section>
+    <section id="journey" className="journey journey-motion scene reveal" ref={journeyRef} aria-labelledby="journey-heading">
+      <div className="journey-technical-grid" aria-hidden="true" />
+      <div className="journey-meta"><div className="section-index">04 <span>—</span> THE JOURNEY IN MOTION</div><span>FPT UNIVERSITY / SOFTWARE ENGINEERING</span></div>
+      <div className="journey-origin"><span className="journey-coordinate">01—04 / THE TRANSFORMATION</span><h2 id="journey-heading"><span className="journey-from">From</span><span className="journey-student">Student<span className="accent">.</span></span></h2><p>Những năm tháng học tập, rồi một ngày bước sang chương mới.</p></div>
+      {campusImage && <figure className="journey-campus">
+        <div className="journey-campus-frame"><Image src={campusImage} alt="Tòa nhà và bảng chữ FPT University tại cơ sở Quy Nhơn" fill sizes="(max-width: 900px) 100vw, 88vw" /></div>
+        <strong className="journey-campus-title">Where it all<br/>began.</strong>
+        <figcaption><span>01 / A PLACE TO BEGIN</span><span>FPT University Quy Nhơn — nơi hành trình bắt đầu</span></figcaption>
+      </figure>}
+      <div className="journey-track">
+        <svg className="journey-path" viewBox="0 0 1000 670" preserveAspectRatio="none" aria-hidden="true"><path className="journey-path-base" d="M 70 60 C 70 250 470 260 630 200 S 600 325 270 355 S 390 510 610 520" pathLength="1"/><path className="journey-path-draw" d="M 70 60 C 70 250 470 260 630 200 S 600 325 270 355 S 390 510 610 520" pathLength="1"/></svg>
+        <div className="journey-chapter journey-chapter-1"><span className="journey-node" aria-hidden="true"/><span className="journey-chapter-id">01 / LEARN</span><h3>Những ngày đầu</h3><p>Học tập tại FPT University, bắt đầu từ những câu hỏi đầu tiên.</p></div>
+        <div className="journey-chapter journey-chapter-2"><span className="journey-node" aria-hidden="true"/><span className="journey-chapter-id">02 / BUILD</span><h3>Tư duy phần mềm</h3><p>Từ bài học đến cách nhìn một vấn đề qua lăng kính kỹ thuật.</p></div>
+        <div className="journey-chapter journey-chapter-3"><span className="journey-node" aria-hidden="true"/><span className="journey-chapter-id">03 / ACHIEVE</span><h3>Ngày tốt nghiệp</h3><p>20.12.2026 — cột mốc được chia sẻ cùng những người thân mến.</p></div>
+        <div className="journey-chapter journey-chapter-4"><span className="journey-node" aria-hidden="true"/><span className="journey-chapter-id">04 / GROW</span><h3>Chương tiếp theo</h3><p>Hành trình phía trước vẫn đang được viết tiếp.</p></div>
+      </div>
+      <div className="journey-destination"><span className="journey-coordinate">SOFTWARE ENGINEERING / NEXT CHAPTER ↗</span><h2><span className="journey-to">to</span><span className="journey-engineer">Engineer<span className="accent">.</span></span></h2><p>Và hành trình ấy tiếp tục vào ngày 20 tháng 12.</p></div>
+    </section>
     <section id="day" className="day scene reveal">
       <div className="section-index">05 <span>—</span> THE BIG DAY</div>
       <div className="day-grid">
