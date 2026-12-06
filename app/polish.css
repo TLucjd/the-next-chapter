@@ -1,0 +1,118 @@
+/* V3 final: compose the invitation as seven connected editorial scenes. */
+.intro-v4 h1 { font-size: clamp(70px, 6.7vw, 112px); margin: 26px 0 23px; }
+.intro-v4 .intro-sub { max-width: 390px; }
+.intro-v4 .intro-cta { box-shadow: 0 13px 35px #0005; }
+.intro-v4 .skip { border: 0; border-bottom: 1px solid #e4d9c8a6; background: transparent; cursor: pointer; }
+.intro-v4.opening .intro-v4-actions { opacity: 1; transform: none; }
+.intro-v4.opening .intro-cta { opacity: .35; pointer-events: none; }
+.intro-v4.opening .skip { position: relative; z-index: 10; }
+.intro-v4 .env-letter strong { max-width: 90%; overflow-wrap: anywhere; font-family: var(--vi-serif); font-size: clamp(24px, 2.5vw, 39px); line-height: 1.25; }
+
+/* Cover study A: a stronger ink backdrop for the masthead, with a clear face. */
+.cover-v3-surface { background: radial-gradient(circle at 69% 34%, #fffaf0 0, #eee8da 36%, #dcd2bf 100%); }
+.cover-v3-back { top: 12%; left: 3.5%; color: #a88d70; text-shadow: 1px 1px 0 #fff7e9a8; }
+.cover-v3-person { left: 26%; width: 67%; height: 108%; }
+.cover-v3-front { bottom: 15%; font-size: clamp(105px, 11.5vw, 180px); -webkit-text-stroke: 1.6px #211b18; color: #f7f0e7cc; }
+.cover-v3-footer a { background: var(--amber); color: var(--charcoal); border-color: var(--amber); }
+.cover-v3-footer a:hover, .cover-v3-footer a:focus-visible { color: white; }
+
+.letter { grid-template-columns: minmax(70px, 1fr) minmax(0, 920px) minmax(70px, 1fr); padding-top: 75px; padding-bottom: 95px; }
+.letter-inner { background-image: linear-gradient(125deg, #fff8e92e, transparent 45%); }
+.letter-copy p { line-height: 1.75; }
+.signature-wrap strong { color: #8e2935; }
+.letter.visible .signature-wrap { transition-delay: .1s; }
+.journey { padding-bottom: 90px; }
+.journey-overline { margin-top: 45px; }
+.journey h2 { font-size: clamp(75px, 9vw, 145px); }
+.milestones { margin-top: 85px; }
+.milestones > div { min-height: 110px; padding-top: 22px; padding-bottom: 22px; }
+.journey .milestones { max-width: 930px; margin-left: auto; margin-right: auto; }
+.day { padding-top: 85px; padding-bottom: 85px; }
+.day-grid { margin-bottom: 45px; }
+.day-actions a { background: var(--ivory); color: var(--crimson); font-weight: 700; }
+.day-actions a:hover, .day-actions a:focus-visible { background: var(--amber); color: var(--charcoal); }
+.day-actions button { cursor: pointer; }
+.day-actions button:hover, .day-actions button:focus-visible { background: #fff2dc22; }
+
+/* The perforated ticket carries the same data and submit behavior as the RSVP form. */
+.rsvp { padding-top: 85px; padding-bottom: 95px; background: #ded1bd; }
+.rsvp-grid { grid-template-columns: minmax(0,.7fr) minmax(0,1.3fr); gap: 6vw; margin-top: 45px; align-items: start; }
+.rsvp-editorial { padding-top: 45px; }
+.rsvp h2 { font-size: clamp(75px, 8vw, 125px); }
+.rsvp-editorial-stamp { width: fit-content; margin-top: 70px; padding: 16px 20px; border: 1px solid #962d3270; border-radius: 50%; color: var(--crimson); font: 700 10px/1.5 'Be Vietnam Pro',sans-serif; letter-spacing: .12em; transform: rotate(-12deg); }
+.rsvp-editorial-stamp span { padding: 0 7px; }
+.rsvp form { position: relative; gap: 0; margin: 0; padding: 0; border: 1px solid #ad9b84; background: #f3eada; box-shadow: 15px 17px 0 #962d32, 0 28px 50px #422d2430; }
+.rsvp form::before, .rsvp form::after { content: ''; position: absolute; z-index: 2; top: 116px; width: 25px; height: 25px; border-radius: 50%; background: #ded1bd; }
+.rsvp form::before { left: -13px; } .rsvp form::after { right: -13px; }
+.ticket-top, .ticket-bottom { display: flex; justify-content: space-between; gap: 20px; align-items: center; padding: 17px 34px; background: var(--charcoal); color: var(--ivory); font: 700 10px/1.4 'Be Vietnam Pro',sans-serif; letter-spacing: .14em; }
+.ticket-top span:last-child, .ticket-bottom span:last-child { color: var(--amber); }
+.rsvp-personal { gap: 7px; padding: 33px 34px 29px; border-bottom: 1px dashed #aa947b; }
+.rsvp-personal strong { font-size: clamp(30px,3.3vw,52px); }
+.rsvp-personal small { margin-top: 5px; color: #6b5949; font: 700 10px/1.5 'Be Vietnam Pro',sans-serif; letter-spacing: .12em; }
+.ticket-fields { display: flex; flex-direction: column; gap: 12px; padding: 26px 34px 32px; }
+.rsvp fieldset { padding-top: 16px; }
+.choices button { min-height: 64px; }
+.rsvp textarea { min-height: 90px; }
+.rsvp .submit { background: var(--crimson); text-align: center; cursor: pointer; }
+.rsvp .submit:hover, .rsvp .submit:focus-visible { background: #6f1c27; }
+.rsvp-response { display: flex; flex-direction: column; gap: 8px; margin-top: 5px; padding: 18px 20px; border-left: 3px solid var(--crimson); background: #e5d2bd; }
+.rsvp-response span { font-size: 10px; font-weight: 700; letter-spacing: .13em; color: var(--crimson); }
+.rsvp-response strong { font: 600 clamp(22px, 2.3vw, 30px)/1.3 var(--vi-serif); }
+.ticket-bottom { min-height: 44px; border-top: 1px dashed #ad9b84; background: transparent; color: #6b5949; }
+
+/* One final stage: photograph and closing words share the same light. */
+.final-v3-stage { height: min(900px, 100svh); min-height: 680px; background: #211712; }
+.final-v3-stage::after { content: ''; position: absolute; z-index: 4; inset: 0; background: linear-gradient(90deg,#1c1413 0%,#1c1413ee 31%,#1c141333 64%,transparent 100%); pointer-events: none; }
+.final-v3-person { left: 72%; width: min(58vw, 850px); -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 90%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 90%, transparent); }
+.final-v3-outline { z-index: 2; top: 50%; font-size: clamp(150px, 18vw, 270px); -webkit-text-stroke: 1px #ffdaa96b; }
+.final-v3-stage .final-copy { position: absolute; z-index: 6; left: 6%; top: 0; width: min(52%, 720px); height: 100%; min-height: 0; margin: 0; padding: 100px 0 85px; display: flex; flex-direction: column; justify-content: center; background: transparent; }
+.final-v3-stage .final-copy .eyebrow { margin: 65px 0 28px; }
+.final-v3-stage .final-copy h2 { font-size: clamp(75px, 8vw, 130px); margin-bottom: 30px; }
+.final-v3-stage .final-copy > span { margin-top: 35px; }
+.final-v3-stage-bottom { z-index: 7; }
+
+@media (max-width: 760px) {
+  .intro-v4 h1 { font-size: clamp(58px, 12vw, 82px); }
+  .intro-v4 .env-letter strong { font-size: 23px; }
+  .intro-v4 .intro-v4-actions { gap: 8px; }
+  .cover-v3-person { left: -3%; width: 106%; height: 77%; bottom: 8%; }
+  .cover-v3-back { top: 17%; left: 2%; color: #a88d70; }
+  .cover-v3-front { left: 3%; bottom: 25%; font-size: 17vw; color: #faf4eccc; -webkit-text-stroke: 1.3px #211b18; }
+  .cover-v3-footer { min-height: 145px; }
+  .letter { padding: 60px 6vw 78px; }
+  .letter-inner { padding: 44px 7vw 45px; }
+  .journey { padding: 70px 6vw 75px; }
+  .journey-overline { margin-top: 42px; }
+  .milestones { margin-top: 60px; }
+  .day { padding: 70px 6vw 75px; }
+  .day-actions { flex-wrap: wrap; }
+  .rsvp { padding: 70px 6vw 85px; }
+  .rsvp-grid { display: block; margin-top: 30px; }
+  .rsvp-editorial { padding: 0; }
+  .rsvp h2 { font-size: clamp(72px, 18vw, 110px); }
+  .rsvp-editorial-stamp { display: none; }
+  .rsvp form { margin-top: 40px; box-shadow: 8px 10px 0 #962d32; }
+  .ticket-top, .ticket-bottom { padding: 13px 19px; font-size: 8px; }
+  .rsvp-personal { padding: 26px 20px 22px; }
+  .ticket-fields { padding: 23px 20px 27px; }
+  .rsvp form::before, .rsvp form::after { top: 100px; }
+  .final-v3-stage { height: 940px; min-height: 0; }
+  .final-v3-stage::after { background: linear-gradient(180deg, transparent 24%, #1c141322 45%, #1c1413ee 72%, #1c1413 100%); }
+  .final-v3-person { left: 0; top: 0; width: 100%; height: 66%; transform: scale(1.03); -webkit-mask-image: none; mask-image: none; }
+  .final-v3.visible .final-v3-person { transform: scale(1); }
+  .final-v3-outline { top: 34%; font-size: 25vw; }
+  .final-v3-stage .final-copy { left: 6%; top: auto; bottom: 95px; width: 88%; height: auto; padding: 0; justify-content: flex-end; }
+  .final-v3-stage .final-copy .eyebrow { margin: 26px 0 18px; }
+  .final-v3-stage .final-copy h2 { font-size: clamp(72px, 17vw, 105px); margin-bottom: 22px; }
+  .final-v3-stage .final-copy > span { margin-top: 22px; }
+  .final-v3-stage-bottom { bottom: 2%; }
+}
+@media (max-width: 390px) {
+  .intro-v4 h1 { font-size: 14vw; }
+  .final-v3-stage { height: 900px; }
+  .final-v3-stage .final-copy h2 { font-size: 17vw; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .final-v3-drape-left { transform: translateX(-82%) !important; }
+  .final-v3-drape-right { transform: translateX(82%) !important; }
+}

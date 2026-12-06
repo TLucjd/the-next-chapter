@@ -42,11 +42,11 @@ function GuestPass({ guest, event, onClose }) {
     ctx.fillStyle = '#c8a47e'; ctx.font = '25px Arial'; ctx.fillText('FPT UNIVERSITY  /  CLASS OF 2026', 90, 115);
     ctx.fillStyle = '#f5efe5'; ctx.font = '86px Georgia'; ctx.fillText('The Next Chapter.', 90, 240);
     ctx.font = '38px Georgia'; ctx.fillText(guest, 90, 350);
-    ctx.font = '26px Arial'; ctx.fillText('20.12.2026  /  HUỲNH TẤN LỰC', 90, 450);
+    ctx.font = '26px Arial'; ctx.fillText(`${event.date.split('-').reverse().join('.')}  /  HUỲNH TẤN LỰC`, 90, 450);
     ctx.font = '20px Arial'; ctx.fillText('Thiệp lưu niệm · Không phải vé vào cửa chính thức', 90, 565);
     const link = document.createElement('a'); link.download = 'the-next-chapter-guest-pass.png'; link.href = c.toDataURL('image/png'); link.click();
   }
-  return <div className="guest-pass"><div className="pass-head"><span>DIGITAL KEEPSAKE / 2026</span><button type="button" onClick={onClose} aria-label="Đóng thẻ lưu niệm">×</button></div><p>THE NEXT CHAPTER</p><h3>{guest}</h3><span>20.12.2026 · FPT UNIVERSITY</span><small>Thiệp lưu niệm · Không phải vé vào cửa chính thức</small><button type="button" className="text-button" onClick={save}>Lưu thành ảnh ↗</button><canvas ref={canvas} hidden /></div>;
+  return <div className="guest-pass"><div className="pass-head"><span>DIGITAL KEEPSAKE / 2026</span><button type="button" onClick={onClose} aria-label="Đóng thẻ lưu niệm">×</button></div><p>THE NEXT CHAPTER</p><h3>{guest}</h3><span>{event.date.split('-').reverse().join('.')} · FPT UNIVERSITY</span><small>Thiệp lưu niệm · Không phải vé vào cửa chính thức</small><button type="button" className="text-button" onClick={save}>Lưu thành ảnh ↗</button><canvas ref={canvas} hidden /></div>;
 }
 
 function useAmbientMusic(url) {
@@ -183,6 +183,7 @@ function useAmbientMusic(url) {
   }
 
   async function toggle() {
+    if (!url) return;
     if (on) {
       if (url && audio.current) fadeTo(0, () => audio.current?.pause());
       else synth.current?.stop();
@@ -257,8 +258,8 @@ export default function Experience({
     requestAnimationFrame(() => coverRef.current?.focus());
   }
   function open(skip = false) {
-    if (opening) return;
-    music.start();
+    if (opening && !skip) return;
+    clearTimeout(timerRef.current);
     if (skip || matchMedia('(prefers-reduced-motion: reduce)').matches) { finishOpen(false); return; }
     setOpening(true);
     timerRef.current = setTimeout(() => finishOpen(true), 2550);
@@ -289,7 +290,7 @@ export default function Experience({
     ? `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(event.address || event.venue)}`
     : '');
 
-  const audioEl = event.audioUrl ? <audio ref={music.audio} src={event.audioUrl} loop preload="auto" /> : null;
+  const audioEl = event.audioUrl ? <audio ref={music.audio} src={event.audioUrl} loop preload="none" /> : null;
 
   if (!opened) return <>{audioEl}<main className={`intro intro-v4 ${opening ? 'opening' : ''}`}>
     <div className="grain" aria-hidden="true" />
@@ -299,14 +300,14 @@ export default function Experience({
         <p className="eyebrow">01 / THE SECRET INVITATION</p>
         <h1><span>A letter</span><em>for you.</em></h1>
         <p className="intro-sub">Một lời mời đặc biệt dành riêng cho {guest}.</p>
-        <div className="intro-v4-actions"><button type="button" className="intro-cta" onClick={() => open()}>CHẠM ĐỂ MỞ THƯ <span>↗</span></button></div>
+        <div className="intro-v4-actions"><button type="button" className="intro-cta" onClick={() => open()}>CHẠM ĐỂ MỞ THƯ <span>↗</span></button><button type="button" className="skip" onClick={() => open(true)}>{opening ? 'Bỏ qua hiệu ứng →' : 'Vào thiệp ngay →'}</button></div>
       </div>
       <div className="intro-v4-object">
         <span className="intro-v4-number" aria-hidden="true">01</span>
         <span className="intro-v4-object-label">A PERSONAL INVITATION <span>✦</span> 2026</span>
         <button type="button" className="envelope" onClick={() => open()} aria-label="Mở phong thư">
           <span className="env-back" />
-          <span className="env-letter"><small>FPT UNIVERSITY / CLASS OF 2026</small><strong>THE NEXT<br/>CHAPTER.</strong><small>20 DECEMBER 2026</small></span>
+          <span className="env-letter"><small>FPT UNIVERSITY / CLASS OF 2026</small><strong>DÀNH RIÊNG<br/>CHO {guest}</strong><small>20 DECEMBER 2026</small></span>
           <span className="env-flap" /><span className="env-front" /><span className="env-seal">L</span>
         </button>
         <span className="intro-v4-object-foot">SEALED FOR {guest.toLocaleUpperCase('vi-VN')}</span>
@@ -316,7 +317,7 @@ export default function Experience({
     <div className="intro-veil" aria-hidden="true" />
   </main></>;
 
-  return <>{audioEl}<main className={`experience ${justOpened ? 'experience-enter' : ''}`}><nav className="site-nav"><a href="#cover" className="brand">THE NEXT CHAPTER<span>.</span></a><div><a href="#day">Thông tin buổi lễ</a><a href="#rsvp">RSVP ↗</a></div></nav><button className="sound-toggle" type="button" onClick={music.toggle} aria-label={music.on ? 'Tắt âm thanh' : 'Bật âm thanh'} aria-pressed={music.on}>{music.on ? '♪ Sound on' : '♪ Sound off'}</button>
+  return <>{audioEl}<main className={`experience ${justOpened ? 'experience-enter' : ''}`}><nav className="site-nav"><a href="#cover" className="brand">THE NEXT CHAPTER<span>.</span></a><div><a href="#day">Thông tin buổi lễ</a><a href="#rsvp">RSVP ↗</a></div></nav>{event.audioUrl && <button className="sound-toggle" type="button" onClick={music.toggle} aria-label={music.on ? 'Tắt âm thanh' : 'Bật âm thanh'} aria-pressed={music.on}>{music.on ? '♪ Sound on' : '♪ Sound off'}</button>}
     {loadError && <div className="invite-error" role="alert">{loadError}. Bạn vẫn có thể xem thiệp chung, nhưng không thể gửi phản hồi.</div>}
     <section id="cover" className="cover cover-v3" tabIndex={-1} ref={coverRef} aria-label="Bìa tạp chí tốt nghiệp">
       <div className="cover-v3-surface" aria-hidden="true" />
@@ -328,7 +329,7 @@ export default function Experience({
       <div className="cover-v3-footer"><p>HUỲNH TẤN LỰC <span>·</span> SOFTWARE ENGINEERING</p><strong><span>20</span> DECEMBER 2026</strong><a href="#letter">MỞ LỜI MỜI <span>↗</span></a></div>
     </section>
     <section id="letter" className="letter scene reveal"><div className="section-index">03 <span>—</span> A PERSONAL LETTER</div><div className="letter-inner"><p className="letter-kicker">DEAR {guest.toLocaleUpperCase('vi-VN')},</p><h2>Gửi <em>{salutation || guest},</em></h2><div className="letter-copy"><p>Tháng Mười Hai này, mình sẽ khép lại quãng thời gian học tập tại FPT University. Mình muốn chia sẻ khoảnh khắc ấy với những người đã góp mặt trong hành trình của mình.</p><p>{message || categoryCopy[category]}</p><p>Hẹn gặp bạn!</p></div><div className="signature-wrap"><span>WITH GRATITUDE,</span><strong>Tấn Lực</strong></div></div><div className="letter-margin">THE END OF A CHAPTER<br/>THE BEGINNING OF A NEW JOURNEY</div></section>
-    <section id="journey" className="journey scene reveal"><div className="section-index">04 <span>—</span> THE JOURNEY</div><p className="journey-overline">A STORY STILL BEING WRITTEN</p><h2>From<br/><em>Student</em><span className="journey-arrow">↘</span><br/>to Engineer<span className="accent">.</span></h2><div className="journey-rule"/>{campusImage && <figure className="journey-campus"><div className="journey-campus-frame"><Image src={campusImage} alt="Khuôn viên Trường Đại học FPT Quy Nhơn" fill unoptimized sizes="(max-width: 760px) 100vw, 970px" /><span className="journey-campus-tag">FPT UNIVERSITY · QUY NHƠN</span></div><figcaption><span>CAMPUS ARCHIVE / 2022–2026</span><p>Nơi những ngày tháng sinh viên, những dự án và hành trình trưởng thành tại FPT University Quy Nhơn.</p></figcaption></figure>}<div className="milestones"><div><span>01 / BEGINNING</span><h3>Những bước đầu</h3><p>Hành trình học tập tại FPT University.</p></div><div><span>02 / GROWTH</span><h3>Học hỏi & trưởng thành</h3><p>Những trải nghiệm góp phần tạo nên chương tiếp theo.</p></div><div><span>03 / MILESTONE</span><h3>Ngày tốt nghiệp</h3><p>20 tháng 12, 2026.</p></div></div></section>
+    <section id="journey" className="journey scene reveal"><div className="section-index">04 <span>—</span> THE JOURNEY</div><p className="journey-overline">A STORY STILL BEING WRITTEN</p><h2>From<br/><em>Student</em><span className="journey-arrow">↘</span><br/>to Engineer<span className="accent">.</span></h2><div className="journey-rule"/>{campusImage && <figure className="journey-campus"><div className="journey-campus-frame"><Image src={campusImage} alt="Khuôn viên Trường Đại học FPT Quy Nhơn" fill unoptimized sizes="(max-width: 760px) 100vw, 970px" /><span className="journey-campus-tag">FPT UNIVERSITY · QUY NHƠN</span></div><figcaption><span>CAMPUS ARCHIVE / 2022–2026</span><p>Nơi những ngày tháng sinh viên, những dự án và hành trình trưởng thành tại FPT University Quy Nhơn.</p></figcaption></figure>}<div className="milestones"><div><span>01 / FPT UNIVERSITY</span><h3>Những năm đại học</h3><p>Hành trình học tập tại FPT University.</p></div><div><span>02 / 20.12.2026</span><h3>Ngày tốt nghiệp</h3><p>Hẹn gặp bạn trong chương tiếp theo.</p></div></div></section>
     <section id="day" className="day scene reveal">
       <div className="section-index">05 <span>—</span> THE BIG DAY</div>
       <div className="day-grid">
@@ -362,18 +363,18 @@ export default function Experience({
       <Countdown event={event}/>
       <p className="count-note">{event.time ? 'Đếm ngược đến buổi lễ · Asia/Ho_Chi_Minh' : 'Đếm ngược theo ngày · Giờ cụ thể sẽ được cập nhật'}</p>
     </section>
-    <section id="rsvp" className="rsvp scene reveal"><div className="section-index">06 <span>—</span> BE MY GUEST</div><div className="rsvp-grid"><div><p className="eyebrow">A PERSONAL INVITATION</p><h2>See you<br/><em>there?</em></h2><p>Một lời hồi âm, một lời chúc, hay chỉ một câu chuyện nhỏ — mình rất mong được nghe từ bạn.</p><span className="rsvp-decoration">✳</span></div><form onSubmit={submit}><div className="rsvp-personal"><span>THIỆP MỜI DÀNH RIÊNG CHO</span><strong>{guest}</strong></div><label htmlFor="guest-name">TÊN KHÁCH MỜI</label><input id="guest-name" value={guest} readOnly={Boolean(invitationToken)} onChange={e => setGuest(e.target.value)} required maxLength={100} /><fieldset><legend>BẠN CÓ THỂ THAM DỰ?</legend><div className="choices">{Object.entries(statusLabels).map(([value, label]) => <button type="button" key={value} aria-pressed={status === value} className={status === value ? 'selected' : ''} onClick={() => setStatus(value)}>{label}</button>)}</div></fieldset><label htmlFor="wish">LỜI NHẮN / LỜI CHÚC</label><textarea id="wish" value={wish} onChange={e => setWish(e.target.value)} maxLength={1000} placeholder="Viết vài dòng gửi đến Tấn Lực..."/><span className="char-count">{wish.length} / 1000</span><button className="submit" disabled={busy || Boolean(loadError)}>{busy ? 'Đang gửi…' : submitted ? 'Cập nhật phản hồi ↗' : 'Gửi phản hồi ↗'}</button><p className="form-note" role="status" aria-live="polite">{notice || (submitted ? `Phản hồi hiện tại: ${statusLabels[status]}` : (!invitationToken ? 'Chế độ demo: phản hồi chỉ lưu trên thiết bị này.' : 'Lời nhắn của bạn chỉ hiển thị với chủ tiệc.'))}</p>{submitted && status === 'yes' && <button type="button" className="pass-button" onClick={() => setPass(true)}>Xem thẻ lưu niệm ↗</button>}{pass && <GuestPass guest={guest} event={event} onClose={() => setPass(false)}/>}</form></div></section>
+    <section id="rsvp" className="rsvp scene reveal"><div className="section-index">06 <span>—</span> BE MY GUEST</div><div className="rsvp-grid"><div className="rsvp-editorial"><p className="eyebrow">A PERSONAL INVITATION</p><h2>See you<br/><em>there?</em></h2><p>Một lời hồi âm, một lời chúc, hay chỉ một câu chuyện nhỏ — mình rất mong được nghe từ bạn.</p><div className="rsvp-editorial-stamp">FPT UNIVERSITY <span>✦</span> 20.12.2026</div></div><form onSubmit={submit}><div className="ticket-top"><span>THE NEXT CHAPTER / GUEST TICKET</span><span>06 — 26</span></div><div className="rsvp-personal"><span>THIỆP MỜI DÀNH RIÊNG CHO</span><strong>{guest}</strong><small>20 DECEMBER 2026 · 08:00 · GIA LAI</small></div><div className="ticket-fields"><label htmlFor="guest-name">TÊN KHÁCH MỜI</label><input id="guest-name" value={guest} readOnly={Boolean(invitationToken)} onChange={e => setGuest(e.target.value)} required maxLength={100} /><fieldset><legend>BẠN CÓ THỂ THAM DỰ?</legend><div className="choices">{Object.entries(statusLabels).map(([value, label]) => <button type="button" key={value} aria-pressed={status === value} className={status === value ? 'selected' : ''} onClick={() => setStatus(value)}>{label}</button>)}</div></fieldset><label htmlFor="wish">LỜI NHẮN / LỜI CHÚC</label><textarea id="wish" value={wish} onChange={e => setWish(e.target.value)} maxLength={1000} placeholder="Viết vài dòng gửi đến Tấn Lực..."/><span className="char-count">{wish.length} / 1000</span><button className="submit" disabled={busy || Boolean(loadError)}>{busy ? 'Đang gửi…' : submitted ? 'Cập nhật phản hồi ↗' : 'Gửi phản hồi ↗'}</button><p className="form-note" role="status" aria-live="polite">{notice || (submitted ? `Phản hồi hiện tại: ${statusLabels[status]}` : (!invitationToken ? 'Chế độ demo: phản hồi chỉ lưu trên thiết bị này.' : 'Lời nhắn của bạn chỉ hiển thị với chủ tiệc.'))}</p>{submitted && <div className={`rsvp-response rsvp-response-${status}`}><span>PHẢN HỒI ĐÃ ĐƯỢC GHI NHẬN</span><strong>{status === 'yes' ? 'Hẹn gặp bạn tại buổi lễ.' : status === 'maybe' ? 'Mình sẽ đợi tin từ bạn.' : 'Cảm ơn lời hồi âm của bạn.'}</strong>{status === 'yes' && <button type="button" className="pass-button" onClick={() => setPass(true)}>Xem thẻ lưu niệm ↗</button>}</div>}{pass && <GuestPass guest={guest} event={event} onClose={() => setPass(false)}/>}</div><div className="ticket-bottom"><span>ADMIT ONE / KEEPSAKE EDITION</span><span>✦ THE NEXT CHAPTER</span></div></form></div></section>
     <section id="final" className="final scene reveal final-v3">
       <div className="final-v3-stage">
         <div className="final-v3-light" aria-hidden="true" />
         <p className="final-v3-stage-label">FPT UNIVERSITY <span> / </span> CLASS OF 2026</p>
-        <div className="final-v3-outline" aria-hidden="true">ENCORE</div>
+        <div className="final-v3-outline" aria-hidden="true">2026</div>
         <div className="final-v3-person"><Image src="/curtain.webp" alt="Huỳnh Tấn Lực trong áo tốt nghiệp, cầm chứng nhận trước phông rèm cam" fill loading="eager" sizes="100vw" /></div>
         <div className="final-v3-drape final-v3-drape-left" aria-hidden="true" />
         <div className="final-v3-drape final-v3-drape-right" aria-hidden="true" />
         <div className="final-v3-stage-bottom" aria-hidden="true">THE NEXT CHAPTER <span>✦</span> 20.12.2026</div>
+        <div className="final-copy"><div className="section-index">07 <span>—</span> THE FINAL CURTAIN</div><p className="eyebrow">THIS IS NOT THE END</p><h2>To be<br/><em>continued.</em></h2><p>Cảm ơn vì đã là một phần trong hành trình của mình.</p><span>SEE YOU THERE · 20.12.2026</span></div>
       </div>
-      <div className="final-copy"><div className="section-index">07 <span>—</span> THE FINAL CURTAIN</div><p className="eyebrow">THIS IS NOT THE END</p><h2>To be<br/><em>continued.</em></h2><p>Cảm ơn vì đã là một phần trong hành trình của mình.</p><span>SEE YOU THERE · 20.12.2026</span></div>
     </section>
     <footer className="site-footer"><span>THE NEXT CHAPTER © 2026</span><button type="button" onClick={() => { sessionStorage.removeItem(introKey); setOpened(false); window.scrollTo(0, 0); }}>↻ Xem lại từ đầu</button><a href="#cover">VỀ ĐẦU TRANG ↑</a></footer>
     {confetti && <div className="confetti" aria-hidden="true">{Array.from({ length: 35 }, (_, i) => <i key={i} style={{ left: `${i * 37 % 100}%`, background: ['#c8a47e', '#962d32', '#c17b36'][i % 3], animationDelay: `${i % 7 * .06}s` }} />)}</div>}

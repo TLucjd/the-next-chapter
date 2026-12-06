@@ -4,6 +4,7 @@ import './v3.css';
 import './countdown.css';
 import './intro-v4.css';
 import './venue-map.css';
+import './polish.css';
 import '@fontsource/be-vietnam-pro/400.css';
 import '@fontsource/be-vietnam-pro/500.css';
 import '@fontsource/be-vietnam-pro/600.css';
