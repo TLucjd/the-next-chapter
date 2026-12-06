@@ -67,6 +67,6 @@ The Playwright script expects a production server at `http://localhost:3001` and
 
 ## Vercel deployment
 
-Set the four environment variables in Vercel project settings, run the Supabase schema first, and deploy only after verifying the production build and configured invitation flow. Add the production domain to Supabase Auth URL settings as needed. Use HTTPS and keep guest URLs private. No deployment is performed by this repository.
+Set `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, and `ADMIN_EMAILS` in **Vercel → Project → Settings → Environment Variables**, with the **Production** environment selected. `.env.local` is read only by the local Next.js server and is not uploaded to Vercel. Redeploy after changing the variables. Before signing in, `GET /api/admin/session` should return **401** (configured, no session); **503** means the deployment still lacks configuration. Run the Supabase schema first, then verify the invitation flow. Keep the service role key server-side only. Add the production domain to Supabase Auth URL settings as needed. Use HTTPS and keep guest URLs private. No deployment is performed by this repository.
 
 See `docs/` for the V3 portrait exploration, earlier V2 audit, typography and art-direction comparisons, motion storyboard, implementation progress, and test results.

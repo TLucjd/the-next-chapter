@@ -78,7 +78,7 @@ export default function AdminClient({
   const [categoryFilter, setCategoryFilter] = useState('all');
   const [notice, setNotice] = useState(
     !initialAdmin && !authReady
-      ? 'Admin chưa được cấu hình. Kiểm tra biến môi trường Supabase trong .env.local.'
+      ? 'Máy chủ chưa có cấu hình Supabase. Trên Vercel, thêm SUPABASE_URL, SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY và ADMIN_EMAILS vào Environment Variables (Production), rồi redeploy.'
       : ''
   );
   const [busy, setBusy] = useState(false);
