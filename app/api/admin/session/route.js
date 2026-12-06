@@ -49,6 +49,9 @@ export async function POST(req) {
     if (!response.ok) {
       const authError = await response.json().catch(() => ({}));
       const code = authError.error_code || authError.code;
+      if (response.status === 401 && authError.message === 'Invalid API key') {
+        return error(502, 'SUPABASE_ANON_KEY không hợp lệ hoặc không khớp SUPABASE_URL trên Vercel');
+      }
       if (code === 'invalid_credentials') return error(401, 'Email hoặc mật khẩu không đúng');
       if (code === 'email_not_confirmed') return error(403, 'Email chưa được xác nhận trong Supabase');
       if (response.status === 429) return error(429, 'Thử đăng nhập quá nhiều lần. Vui lòng đợi rồi thử lại');
