@@ -52,8 +52,9 @@ export async function POST(req) {
       if (code === 'invalid_credentials') return error(401, 'Email hoặc mật khẩu không đúng');
       if (code === 'email_not_confirmed') return error(403, 'Email chưa được xác nhận trong Supabase');
       if (response.status === 429) return error(429, 'Thử đăng nhập quá nhiều lần. Vui lòng đợi rồi thử lại');
-      console.error('Supabase Auth sign-in failed', { status: response.status, code: String(code || 'unknown').slice(0, 80) });
-      return error(502, 'Không thể xác thực với Supabase. Kiểm tra SUPABASE_URL và SUPABASE_ANON_KEY trên máy chủ');
+      const safeCode = typeof code === 'string' && /^[a-z_]{1,40}$/.test(code) ? code : 'unknown';
+      console.error('Supabase Auth sign-in failed', { status: response.status, code: safeCode });
+      return error(502, `Supabase từ chối xác thực (HTTP ${response.status}, ${safeCode}). Kiểm tra cấu hình API trên Vercel`);
     }
     const session = await response.json();
     const userEmail = session.user?.email || normalizedEmail;
